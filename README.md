@@ -279,6 +279,74 @@ Therefore:
 - Model performance on actual late payments cannot be established using the current dataset.
 - Additional representative late-payment data may be required.
 
+
+## Week 4 – Classification Models and Evaluation
+
+The objective of Week 4 was to develop and evaluate classification models for invoice payment risk.
+
+### Original Target Feasibility Audit
+
+The original objective was to predict whether an invoice would be paid after its due date.
+
+An audit of the available raw and cleaned datasets found zero verified paid-after-due-date examples. Therefore, the original true late-payment classification target could not be trained or evaluated reliably.
+
+Rather than inventing positive labels or treating unpaid overdue invoices as confirmed late payments, an alternative experiment was conducted.
+
+### Alternative Experiment: Invoice Recorded Overdue-Status Classification
+
+The alternative experiment classified whether an invoice had `Overdue` as its recorded `payment_status`, using invoice-time information.
+
+**Important limitation:** The dataset does not contain a timestamp indicating when the payment status was recorded. Therefore, this experiment is not proof of future overdue prediction or actual late-payment prediction.
+
+### Models Evaluated
+
+- Majority-class baseline.
+- Logistic Regression with balanced class weights.
+- Random Forest with balanced subsampling.
+- XGBoost with class weighting and exploratory time-aware hyperparameter tuning.
+
+### Data Preparation and Evaluation
+
+- Training period: 2019–2022.
+- Validation period: 2023.
+- Final test period: 2024–2025.
+- Training and validation data were kept separate from the final test period.
+- Predictors were restricted to invoice-time information.
+- Outcome-related and post-invoice information was excluded from model predictors.
+- Preprocessing was fitted within the training workflow.
+- XGBoost tuning used a 200,000-row chronological sample and two expanding-window folds.
+
+### Final Experimental Test Results
+
+| Metric | Tuned XGBoost |
+|---|---:|
+| Accuracy | 0.5610 |
+| Precision | 0.0998 |
+| Recall | 0.4232 |
+| F1-score | 0.1615 |
+| ROC-AUC | 0.4994 |
+| PR-AUC | 0.0997 |
+| Brier Score | 0.2472 |
+
+The actual positive-class prevalence in the final test dataset was approximately 9.99%.
+
+The ROC-AUC was approximately 0.50 and PR-AUC was approximately equal to the positive-class prevalence. These results indicate no meaningful predictive discrimination. The experimental model is not suitable for operational deployment or reliable invoice-level risk scoring.
+
+### Week 4 Deliverables
+
+- `notebooks/InvoiceIQ_Week4_Classification_Models.ipynb`
+- `reports/InvoiceIQ_Week4_Classification_Models_Report.md`
+- `models/InvoiceIQ_Week4_Tuned_XGBoost_Experimental.joblib`
+- ROC curve, precision-recall curve, confusion matrix and calibration curve in `reports/figures/`
+
+The saved experimental pipeline was reloaded and its predictions were verified.
+
+### Week 4 Conclusion
+
+Week 4 classification experiments and evaluation were completed using an explicitly documented alternative target because the original verified late-payment target was unavailable.
+
+The results demonstrate the importance of representative labelled data, reliable outcome timestamps and honest evaluation before deploying predictive models.
+
 ## Upcoming Work
 
 Future tasks will follow the internship organisation's assigned Week 4 requirements and subsequent project milestones.
@@ -287,4 +355,4 @@ Future tasks will follow the internship organisation's assigned Week 4 requireme
 
 **Project:** InvoiceIQ  
 **Internship:** AI/ML Internship  
-**Current Stage:** Week 3 – Feature Engineering and ML Dataset Preparation
+**Current Stage:** Week 4 – Classification Experiments and Evaluation
