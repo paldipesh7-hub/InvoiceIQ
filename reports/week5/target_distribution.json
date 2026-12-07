@@ -1,0 +1,33 @@
+{
+  "train": {
+    "count": 680398,
+    "min": -60.0,
+    "max": 0.0,
+    "mean": -15.005230761995184,
+    "median": -12.0,
+    "std": 12.163763412516346,
+    "negative_count": 653476,
+    "zero_count": 26922,
+    "positive_count": 0
+  },
+  "validation": {
+    "count": 336301,
+    "min": -60.0,
+    "max": 0.0,
+    "mean": -15.041076297721386,
+    "median": -12.0,
+    "negative_count": 322994,
+    "zero_count": 13307,
+    "positive_count": 0
+  },
+  "test": {
+    "count": 342120,
+    "min": -60.0,
+    "max": 0.0,
+    "mean": -15.023468373670058,
+    "median": -12.0,
+    "negative_count": 328597,
+    "zero_count": 13523,
+    "positive_count": 0
+  }
+}

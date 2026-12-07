@@ -1,0 +1,7 @@
+{
+  "MAE": 7.744463815676013,
+  "RMSE": 9.83836650041036,
+  "R2": 0.34595798418827983,
+  "Selected_model": "Ridge Regression",
+  "Training_rows_final_fit": 1016699
+}
