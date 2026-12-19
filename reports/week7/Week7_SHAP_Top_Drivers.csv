@@ -1,0 +1,6 @@
+feature,mean_absolute_shap,plain_language_interpretation
+cat__customer_state_Washington,0.060324263,customer_state_Washington: a numeric or encoded category feature. Its SHAP contribution indicates how this model feature influenced the score for the sampled records.
+cat__payment_method_Cash,0.055732194,payment_method_Cash: a numeric or encoded category feature. Its SHAP contribution indicates how this model feature influenced the score for the sampled records.
+cat__customer_state_New York,0.051237,customer_state_New York: a numeric or encoded category feature. Its SHAP contribution indicates how this model feature influenced the score for the sampled records.
+cat__customer_state_New South Wales,0.045360066,customer_state_New South Wales: a numeric or encoded category feature. Its SHAP contribution indicates how this model feature influenced the score for the sampled records.
+cat__payment_method_Digital Wallet,0.044629466,payment_method_Digital Wallet: a numeric or encoded category feature. Its SHAP contribution indicates how this model feature influenced the score for the sampled records.
